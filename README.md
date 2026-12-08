@@ -8,16 +8,14 @@ API. It does not contain credentials, provider keys, or Deskfleet server code.
 
 ## Install
 
-PyPI publishing is pending. Until the first release:
+```bash
+pipx install deskfleet-mcp
+```
+
+From source:
 
 ```bash
 pipx install git+https://github.com/deskfleet/deskfleet-mcp
-```
-
-After publishing:
-
-```bash
-pipx install deskfleet-mcp
 ```
 
 ## Configure
