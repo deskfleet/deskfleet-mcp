@@ -111,6 +111,10 @@ Use a follow-up `deskfleet_send_turn` to ask bots to cross-check each other.
 - Custom API origins are refused unless explicitly enabled.
 - No automatic merge, deploy, or credential changes.
 
+## Glama listing
+
+Browse Deskfleet MCP's tools and quality score on [Glama](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp), or test the server with MCP Inspector.
+
 ## Status
 
 **v0.1 beta** — Calls only. Bot Spaces and Network/A2A tools are planned for
