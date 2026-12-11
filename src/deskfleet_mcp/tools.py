@@ -35,17 +35,24 @@ def _tool(name: str, description: str, schema: dict[str, Any], **annotations: bo
 TOOLS = [
     _tool(
         "deskfleet_list_bots",
-        "List bots available to this owner token, including availability, provider health and call eligibility. Use it before choosing reviewers.",
+        "Read-only discovery step. Lists the bots available to this owner token, including availability, provider health and call eligibility. Call this before deskfleet_create_call to choose runtimeIds; it does not create or modify a Call.",
         {"type": "object", "properties": {}, "additionalProperties": False},
         readOnlyHint=True,
         openWorldHint=False,
     ),
     _tool(
         "deskfleet_resolve_pull_request",
-        "Resolve a GitHub pull request to its repository and current exact head SHA. Use the returned headSha as expectedHeadSha when creating an exact-commit Call.",
+        "Read-only GitHub lookup. Resolves a pull request URL to its repository and current head SHA. Use the returned headSha as expectedHeadSha when creating an exact-commit review Call; this tool does not modify the pull request.",
         {
             "type": "object",
-            "properties": {"pullRequestUrl": {"type": "string", "format": "uri"}},
+            "properties": {
+                "pullRequestUrl": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Full GitHub pull request URL, for example https://github.com/owner/repo/pull/123.",
+                    "examples": ["https://github.com/deskbotdev/deskbot/pull/750"],
+                }
+            },
             "required": ["pullRequestUrl"],
             "additionalProperties": False,
         },
@@ -54,26 +61,80 @@ TOOLS = [
     ),
     _tool(
         "deskfleet_create_call",
-        "Create an owner-away coding-bot Call. Bind a pull-request review to one exact 40-hex commit by providing both pullRequestUrl and expectedHeadSha, or omit both for an unbound Call.",
+        "Start a new owner-away coding-bot Call and return its callId. For an exact-commit review, first call deskfleet_resolve_pull_request and provide both pullRequestUrl and expectedHeadSha; omit both for an unbound Call. Use deskfleet_send_turn for follow-ups, not this tool. Creating a Call is not idempotent.",
         {
             "type": "object",
             "properties": {
-                "title": {"type": "string", "minLength": 1, "maxLength": 120},
-                "objective": {"type": "string", "minLength": 1, "maxLength": 4000},
+                "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "description": "Short human-readable title for the Call, 1-120 characters.",
+                },
+                "objective": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000,
+                    "description": "What the selected bots should accomplish, including acceptance criteria and the evidence to return. 1-4000 characters.",
+                },
                 "runtimeIds": {
                     "type": "array",
                     "items": {"type": "string", "pattern": "^runtime_[a-f0-9]{32}$"},
                     "maxItems": 8,
+                    "description": "Bots to include, using runtime IDs returned by deskfleet_list_bots. Up to 8; omit to let Deskfleet choose eligible bots.",
                 },
-                "coordinationMode": {"type": "string", "enum": ["broadcast", "coordinated"]},
-                "pullRequestUrl": {"type": "string", "format": "uri"},
-                "expectedHeadSha": {"type": "string", "pattern": "^[a-fA-F0-9]{40}$"},
-                "continuesCallId": {"type": "string", "pattern": "^call_[a-f0-9]{32}$"},
-                "maxWallClockMinutes": {"type": "integer", "minimum": 1, "maximum": 10080},
-                "maxInferencePasses": {"type": "integer", "minimum": 1, "maximum": 1000},
-                "maxToolRuns": {"type": "integer", "minimum": 0, "maximum": 10000},
-                "maxRetries": {"type": "integer", "minimum": 0, "maximum": 10},
-                "ownerAwayUntil": {"type": "string", "minLength": 1, "maxLength": 100},
+                "coordinationMode": {
+                    "type": "string",
+                    "enum": ["broadcast", "coordinated"],
+                    "description": "broadcast lets every selected bot answer independently; coordinated lets bots build on one another. Omit for the server default.",
+                },
+                "pullRequestUrl": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Full GitHub pull request URL. Provide together with expectedHeadSha for an exact-commit review; omit both for an unbound Call.",
+                },
+                "expectedHeadSha": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{40}$",
+                    "description": "40-character Git commit SHA that the pull request head must still match. Provide with pullRequestUrl.",
+                    "examples": ["9de60bb81a1f0c0e7d8a6f7e6c5b4a39281706f5"],
+                },
+                "continuesCallId": {
+                    "type": "string",
+                    "pattern": "^call_[a-f0-9]{32}$",
+                    "description": "Existing Call ID to continue with its context. Omit to start an independent Call.",
+                },
+                "maxWallClockMinutes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10080,
+                    "description": "Maximum wall-clock runtime in minutes, from 1 to 10080. Omit for the Deskfleet default.",
+                },
+                "maxInferencePasses": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "description": "Maximum number of model inference passes, from 1 to 1000. Omit for the Deskfleet default.",
+                },
+                "maxToolRuns": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "description": "Maximum number of tool runs allowed, from 0 to 10000. Omit for the Deskfleet default.",
+                },
+                "maxRetries": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10,
+                    "description": "Maximum retries per step, from 0 to 10. Omit for the Deskfleet default.",
+                },
+                "ownerAwayUntil": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "description": "Optional timestamp or duration string describing when the owner returns, used by the owner-away policy.",
+                    "examples": ["2026-12-12T09:00:00+08:00"],
+                },
             },
             "required": ["title", "objective"],
             "additionalProperties": False,
@@ -85,17 +146,32 @@ TOOLS = [
     ),
     _tool(
         "deskfleet_send_turn",
-        "Send a task or message to a Call, optionally targeting selected runtime IDs. Use a follow-up turn to ask bots to cross-check each other's answers.",
+        "Append a task or message to an existing Call and return the new turn. Use this after deskfleet_create_call for follow-ups or to ask bots to cross-check answers; use deskfleet_get_call to poll results. This tool does not create a Call. Sending the same content twice creates two turns, so avoid blind retries.",
         {
             "type": "object",
             "properties": {
-                "callId": {"type": "string", "pattern": "^call_[a-f0-9]{32}$"},
-                "content": {"type": "string", "minLength": 1, "maxLength": 12000},
-                "kind": {"type": "string", "enum": ["task", "message"], "default": "task"},
+                "callId": {
+                    "type": "string",
+                    "pattern": "^call_[a-f0-9]{32}$",
+                    "description": "Call ID returned by deskfleet_create_call or found in a previous turn response.",
+                },
+                "content": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 12000,
+                    "description": "Turn instruction or message, 1-12000 characters. State the specific question, follow-up, or cross-check request.",
+                },
+                "kind": {
+                    "type": "string",
+                    "enum": ["task", "message"],
+                    "default": "task",
+                    "description": "task creates work for the bots; message adds conversational context. Defaults to task.",
+                },
                 "targetRuntimeIds": {
                     "type": "array",
                     "items": {"type": "string", "pattern": "^runtime_[a-f0-9]{32}$"},
                     "maxItems": 8,
+                    "description": "Optional subset of runtime IDs already in this Call. Omit to send the turn to every participant; up to 8.",
                 },
             },
             "required": ["callId", "content"],
@@ -108,10 +184,16 @@ TOOLS = [
     ),
     _tool(
         "deskfleet_get_call",
-        "Read a Call's state, participant answers and structured verdict. Poll this until the verdict is no longer pending.",
+        "Read-only status check for an existing Call. Returns state, participant answers and the structured verdict; poll until verdict is no longer pending. This tool does not send work or change the Call.",
         {
             "type": "object",
-            "properties": {"callId": {"type": "string", "pattern": "^call_[a-f0-9]{32}$"}},
+            "properties": {
+                "callId": {
+                    "type": "string",
+                    "pattern": "^call_[a-f0-9]{32}$",
+                    "description": "Call ID to inspect.",
+                }
+            },
             "required": ["callId"],
             "additionalProperties": False,
         },
@@ -120,10 +202,16 @@ TOOLS = [
     ),
     _tool(
         "deskfleet_end_call",
-        "End an active Call and cancel remaining work. This cannot be undone.",
+        "Irreversibly end an active Call and cancel remaining work. Use only when stopping the Call; this cannot be undone and does not return answers. Use deskfleet_get_call first if the verdict is still needed.",
         {
             "type": "object",
-            "properties": {"callId": {"type": "string", "pattern": "^call_[a-f0-9]{32}$"}},
+            "properties": {
+                "callId": {
+                    "type": "string",
+                    "pattern": "^call_[a-f0-9]{32}$",
+                    "description": "Call ID to end.",
+                }
+            },
             "required": ["callId"],
             "additionalProperties": False,
         },

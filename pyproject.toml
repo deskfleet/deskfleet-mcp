@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deskfleet-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Official Deskfleet MCP server for exact-commit and unbound coding-bot Calls."
 readme = "README.md"
 requires-python = ">=3.11"
