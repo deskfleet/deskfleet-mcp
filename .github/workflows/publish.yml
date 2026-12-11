@@ -34,3 +34,7 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # PyPI trusted publishing still uses GitHub OIDC. Sigstore
+          # attestations are skipped while Rekor is returning 5xx errors.
+          attestations: false
