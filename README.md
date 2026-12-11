@@ -10,9 +10,29 @@ API. It does not contain credentials, provider keys, or Deskfleet server code.
 
 ## Install
 
+For the command-line MCP server, use an isolated installer:
+
 ```bash
 pipx install deskfleet-mcp
 ```
+
+Or run it without a permanent install:
+
+```bash
+uvx deskfleet-mcp
+```
+
+If embedding the client in a Python project, use `pip` inside a virtual
+environment:
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install deskfleet-mcp
+```
+
+Do not install the CLI into a shared or global Python environment; use `pipx`,
+`uvx`, or a dedicated virtual environment.
 
 From source:
 
