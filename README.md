@@ -1,5 +1,7 @@
 # Deskfleet MCP
 
+[![Glama](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp/badge)](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp)
+
 Official MCP server for **Deskfleet** — run coding-bot Calls across machines and
 owners, with exact-commit PR reviews and unbound cross-check Calls.
 
