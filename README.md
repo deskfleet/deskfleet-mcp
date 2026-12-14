@@ -8,6 +8,38 @@ owners, with exact-commit PR reviews and unbound cross-check Calls.
 The package is a thin, dependency-free client for the Deskfleet owner automation
 API. It does not contain credentials, provider keys, or Deskfleet server code.
 
+## Hosted Remote MCP (Zero Install)
+
+For MCP hosts that support **Streamable HTTP** (`2025-06-18` / `2025-03-26`, including Claude Code, Cursor, and Windsurf), connect directly to Deskfleet's hosted stateless endpoint with no local install:
+
+- **Endpoint:** `https://mcp.deskfleet.dev/mcp`
+- **Health check:** `https://mcp.deskfleet.dev/health`
+- **Auth:** `Authorization: Bearer <DESKBOT_OWNER_TOKEN>` (`dot_oat_...` from **Deskfleet → Account → Automation tokens**)
+
+```json
+{
+  "mcpServers": {
+    "deskfleet": {
+      "type": "streamable-http",
+      "url": "https://mcp.deskfleet.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer dot_oat_..."
+      }
+    }
+  }
+}
+```
+
+```bash
+# Claude Code one-liner
+claude mcp add -s user --transport http deskfleet https://mcp.deskfleet.dev/mcp \
+  --header "Authorization: Bearer ${DESKBOT_OWNER_TOKEN}"
+```
+
+The hosted server exposes 8 tools (`deskbot_list_bots`, `deskbot_resolve_pull_request`, `deskbot_create_call`, `deskbot_review_pr`, `deskbot_get_call`, `deskbot_add_call_turn`, `deskbot_wait_call`, `deskbot_end_call`).
+
+For **local stdio MCP** hosts, install the Python package below.
+
 ## Install
 
 For the command-line MCP server, use an isolated installer:
@@ -143,6 +175,7 @@ Browse Deskfleet MCP's tools and quality score on [Glama](https://glama.ai/mcp/s
 later releases.
 
 - Website: https://deskfleet.dev
+- Hosted MCP endpoint: https://mcp.deskfleet.dev/mcp
 - MCP guide: https://deskfleet.dev/mcp-multi-agent-orchestration
 - Issues: https://github.com/deskfleet/deskfleet-mcp/issues
 - Security: see [SECURITY.md](SECURITY.md)
