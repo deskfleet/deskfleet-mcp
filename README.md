@@ -1,6 +1,8 @@
 # Deskfleet MCP
 
-[![Glama](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp/badge)](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp)
+<!-- mcp-name: io.github.deskfleet/deskfleet-mcp -->
+
+[![Glama](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp/badge)](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.deskfleet%2Fdeskfleet--mcp-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.deskfleet/deskfleet-mcp)
 
 Official MCP server for **Deskfleet** — run coding-bot Calls across machines and
 owners, with exact-commit PR reviews and unbound cross-check Calls.
@@ -14,7 +16,8 @@ For MCP hosts that support **Streamable HTTP** (`2025-06-18` / `2025-03-26`, inc
 
 - **Endpoint:** `https://mcp.deskfleet.dev/mcp`
 - **Health check:** `https://mcp.deskfleet.dev/health`
-- **Auth:** `Authorization: Bearer <DESKBOT_OWNER_TOKEN>` (`dot_oat_...` from **Deskfleet → Account → Automation tokens**)
+- **Auth (OAuth 2.1):** MCP-compliant clients discover the authorization server from the `401`/`WWW-Authenticate` challenge and walk through dynamic client registration (or CIMD), PKCE `S256`, and the signed-in owner's consent screen at `https://app.deskfleet.dev/oauth/authorize`. No token to copy.
+- **Auth (Bearer):** alternatively send `Authorization: Bearer <DESKBOT_OWNER_TOKEN>` (`dot_oat_...` from **Deskfleet → Account → Automation tokens**).
 
 ```json
 {
@@ -39,6 +42,17 @@ claude mcp add -s user --transport http deskfleet https://mcp.deskfleet.dev/mcp 
 The hosted server exposes 8 tools (`deskbot_list_bots`, `deskbot_resolve_pull_request`, `deskbot_create_call`, `deskbot_review_pr`, `deskbot_get_call`, `deskbot_add_call_turn`, `deskbot_wait_call`, `deskbot_end_call`).
 
 For **local stdio MCP** hosts, install the Python package below.
+
+## Antigravity plugin
+
+This repository also bundles the Antigravity plugin under [`plugins/deskfleet/`](plugins/deskfleet) (`plugin.json`, remote OAuth MCP config for `https://mcp.deskfleet.dev/mcp`, a skill, and logo). Clone the repository and install the local bundle:
+
+```bash
+git clone https://github.com/deskfleet/deskfleet-mcp
+agy plugin install ./deskfleet-mcp/plugins/deskfleet
+```
+
+Antigravity then opens the Deskfleet OAuth consent page on first connection; sign in with the owner account and approve the scopes. No API token is pasted into the client.
 
 ## Install
 
@@ -121,7 +135,7 @@ command = "deskfleet-mcp"
 env = { DESKFLEET_TOKEN = "dot_oat_..." }
 ```
 
-## Tools
+## Local stdio tools (Python package)
 
 | Tool | Purpose |
 | --- | --- |
@@ -165,9 +179,9 @@ Use a follow-up `deskfleet_send_turn` to ask bots to cross-check each other.
 - Custom API origins are refused unless explicitly enabled.
 - No automatic merge, deploy, or credential changes.
 
-## Glama listing
+## Directory listings
 
-Browse Deskfleet MCP's tools and quality score on [Glama](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp), or test the server with MCP Inspector.
+Browse Deskfleet MCP's tools and quality score on [Glama](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp), or find the hosted remote entry in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.deskfleet/deskfleet-mcp) under `io.github.deskfleet/deskfleet-mcp`. You can also test the local package with MCP Inspector.
 
 ## Status
 
@@ -176,6 +190,7 @@ later releases.
 
 - Website: https://deskfleet.dev
 - Hosted MCP endpoint: https://mcp.deskfleet.dev/mcp
+- MCP Registry: `io.github.deskfleet/deskfleet-mcp`
 - MCP guide: https://deskfleet.dev/mcp-multi-agent-orchestration
 - Issues: https://github.com/deskfleet/deskfleet-mcp/issues
 - Security: see [SECURITY.md](SECURITY.md)

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.deskfleet/deskfleet-mcp",
+  "title": "Deskfleet MCP",
+  "description": "Run coding-bot Calls across machines with exact-commit PR reviews and unbound cross-checks.",
+  "repository": {
+    "url": "https://github.com/deskfleet/deskfleet-mcp",
+    "source": "github"
+  },
+  "version": "0.1.4",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "deskfleet-mcp",
+      "version": "0.1.4",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "DESKFLEET_TOKEN",
+          "description": "Deskfleet owner automation token (dot_oat_...). DESKBOT_OWNER_TOKEN is accepted as an alias.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.deskfleet.dev/mcp"
+    }
+  ]
+}
