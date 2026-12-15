@@ -2,7 +2,7 @@
   "name": "deskfleet",
   "displayName": "Deskfleet",
   "version": "0.3.0",
-  "description": "Orchestrate paired coding bots across machines for exact-commit GitHub PR reviews and multi-model cross-check Calls via Deskfleet's hosted MCP server.",
+  "description": "Orchestrate your paired AI bots across machines through Deskfleet's hosted OAuth 2.1 MCP server. Run exact-commit GitHub PR reviews or open unbound multi-model Calls to cross-check buying decisions, architecture trade-offs, vendor comparisons, research, and complex plans—using independent models whose API keys stay local on each machine.",
   "author": {
     "name": "Deskfleet",
     "url": "https://deskfleet.dev"
@@ -11,8 +11,8 @@
   "repository": "https://github.com/deskfleet/deskfleet-mcp",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "List my online Deskfleet coding bots and check their provider health",
+    "List my online Deskfleet bots and check their provider health",
     "Run an exact-commit multi-bot code review on a GitHub pull request",
-    "Start an unbound Deskfleet Call to compare two architecture options across models"
+    "Start an unbound multi-model Call to cross-check a buying decision or architecture trade-off"
   ]
 }

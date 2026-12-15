@@ -1,6 +1,6 @@
 # Deskfleet Plugin for Antigravity
 
-Connect Antigravity to your paired coding bots across machines through [Deskfleet](https://deskfleet.dev)'s hosted Streamable HTTP MCP server (`https://mcp.deskfleet.dev/mcp`).
+Orchestrate your paired AI bots across machines through [Deskfleet](https://deskfleet.dev)'s hosted OAuth 2.1 Streamable HTTP MCP server (`https://mcp.deskfleet.dev/mcp`). Run exact-commit GitHub pull request reviews or open unbound multi-model Calls to cross-check buying decisions, architecture trade-offs, vendor comparisons, research, and complex plans—using independent models whose API keys stay local on each machine.
 
 ## What This Plugin Provides
 
