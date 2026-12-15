@@ -1,0 +1,32 @@
+{
+  "name": "Deskfleet",
+  "name_zh": "Deskfleet",
+  "name_en": "Deskfleet",
+  "description": "Run governed coding-bot Calls across machines: exact-commit PR reviews and cross-model checks.",
+  "description_zh": "连接已配对的编码智能体，发起受治理的跨机器协作：精确提交审查 GitHub PR、跨模型交叉验证。",
+  "description_en": "Run governed coding-bot Calls across machines: exact-commit PR reviews and cross-model checks.",
+  "source": "deskfleet",
+  "type": "mcp",
+  "auth_mode": "server-side",
+  "version": "0.1.0",
+  "minWorkbuddyVersion": "4.24.0",
+  "examples_zh": [
+    "列出我在 Deskfleet 上配对的编码机器人，看看哪些在线并且可以接任务",
+    "让配对的两个编码机器人对拉取请求 #123 的精确提交做一次交叉复审",
+    "开一个跨模型的无绑定 Call，对比两个架构方案"
+  ],
+  "examples_en": [
+    "List my paired Deskfleet bots and show which are online and callEligible",
+    "Have two paired coding bots cross-review the exact head commit of PR #123",
+    "Open an unbound multi-model Call to compare two architecture options"
+  ],
+  "server_auth": {
+    "auth_type": "mcp_oauth",
+    "data": {
+      "mcp_oauth": {
+        "server_url": "https://mcp.deskfleet.dev/mcp",
+        "scopes": "bots:list repositories:read calls:create calls:read calls:turns:create calls:end calls:unbound"
+      }
+    }
+  }
+}

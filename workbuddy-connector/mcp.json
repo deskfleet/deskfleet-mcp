@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "deskfleet": {
+      "type": "streamableHttp",
+      "url": "https://mcp.deskfleet.dev/mcp",
+      "timeout": 30000
+    }
+  }
+}
