@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark-400.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light-400.png">
+  <img alt="Deskfleet" src="assets/logo-400.png" width="56" height="56">
+</picture>
+
 # Deskfleet MCP
 
 <!-- mcp-name: io.github.deskfleet/deskfleet-mcp -->

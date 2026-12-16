@@ -3,6 +3,26 @@
   "name": "io.github.deskfleet/deskfleet-mcp",
   "title": "Deskfleet MCP",
   "description": "Run coding-bot Calls across machines with exact-commit PR reviews and unbound cross-checks.",
+  "websiteUrl": "https://deskfleet.dev",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/deskfleet/deskfleet-mcp/main/assets/logo-light-400.png",
+      "mimeType": "image/png",
+      "sizes": ["400x400"],
+      "theme": "light"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/deskfleet/deskfleet-mcp/main/assets/logo-dark-400.png",
+      "mimeType": "image/png",
+      "sizes": ["400x400"],
+      "theme": "dark"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/deskfleet/deskfleet-mcp/main/assets/logo-400.png",
+      "mimeType": "image/png",
+      "sizes": ["400x400"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/deskfleet/deskfleet-mcp",
     "source": "github"
