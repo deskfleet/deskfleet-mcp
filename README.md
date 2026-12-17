@@ -8,7 +8,7 @@
 
 <!-- mcp-name: io.github.deskfleet/deskfleet-mcp -->
 
-[![Glama](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp/badge)](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.deskfleet%2Fdeskfleet--mcp-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.deskfleet/deskfleet-mcp)
+[![Glama](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp/badge)](https://glama.ai/mcp/servers/deskfleet/deskfleet-mcp) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.deskfleet%2Fdeskfleet--mcp-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.deskfleet/deskfleet-mcp) [![Deskfleet MCP — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-deskfleet-deskfleet-mcp?utm_source=badge)
 
 Official MCP server for **Deskfleet** — run coding-bot Calls across machines and
 owners, with exact-commit PR reviews and unbound cross-check Calls.
